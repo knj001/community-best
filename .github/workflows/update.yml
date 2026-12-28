@@ -2,7 +2,10 @@ name: Update community best digest
 
 on:
   schedule:
-    - cron: "0 21 * * *"   # 21:00 UTC = 06:00 KST (다음날 기준)
+    # GitHub 예약 실행은 3시간 넘게 밀리는 일이 잦아(06:00 예약이 실제 09~10시) 아침에 전날 것이 보였음 (2026-12-29)
+    # → 자정 직후에 한 번, 새벽에 한 번 더. 정각을 피하면 덜 밀림
+    - cron: "10 15 * * *"   # 15:10 UTC = 00:10 KST
+    - cron: "40 19 * * *"   # 19:40 UTC = 04:40 KST (첫 실행이 빠지거나 덜 모였을 때 보충)
   workflow_dispatch: {}     # Actions 탭에서 수동 실행 버튼도 생김
 
 permissions:
